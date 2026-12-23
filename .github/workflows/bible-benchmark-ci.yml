@@ -17,5 +17,6 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: node --test lib/bible-benchmark/validation.test.cjs
       - run: npx tsc --noEmit
       - run: npm run build
