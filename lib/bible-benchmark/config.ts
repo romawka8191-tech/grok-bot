@@ -1,13 +1,13 @@
 export type EngineId = "xai"|"openai"|"nvidia"|"kimi"|"qwen"|"openrouter"|"anthropic"|"custom";
 export type EngineDef = {id:EngineId;name:string;protocol:"openai"|"anthropic";baseUrl:string;model:string;docs:string;note:string};
 export const ENGINES:EngineDef[]=[
-{id:"xai",name:"xAI / Grok",protocol:"openai",baseUrl:"https://api.x.ai/v1",model:"grok-4.6",docs:"https://console.x.ai",note:"Прямой xAI API."},
-{id:"openai",name:"OpenAI",protocol:"openai",baseUrl:"https://api.openai.com/v1",model:"gpt-5.6-terra",docs:"https://platform.openai.com/api-keys",note:"Model ID можно изменить."},
-{id:"nvidia",name:"NVIDIA NIM",protocol:"openai",baseUrl:"https://integrate.api.nvidia.com/v1",model:"nvidia/nemotron-3-super-120b-a12b",docs:"https://build.nvidia.com",note:"OpenAI-compatible NIM."},
-{id:"kimi",name:"Kimi / Moonshot",protocol:"openai",baseUrl:"https://api.moonshot.ai/v1",model:"kimi-k3",docs:"https://platform.kimi.ai",note:"Прямой Moonshot API."},
-{id:"qwen",name:"Qwen / DashScope",protocol:"openai",baseUrl:"https://dashscope-intl.aliyuncs.com/compatible-mode/v1",model:"qwen3.5-plus",docs:"https://www.alibabacloud.com/help/en/model-studio",note:"Международный DashScope."},
-{id:"openrouter",name:"OpenRouter / Nemotron",protocol:"openai",baseUrl:"https://openrouter.ai/api/v1",model:"nvidia/nemotron-3-ultra-550b-a55b:free",docs:"https://openrouter.ai/keys",note:"Отдельная модель, чтобы не дублировать Kimi Direct."},
-{id:"anthropic",name:"Anthropic / Claude",protocol:"anthropic",baseUrl:"https://api.anthropic.com",model:"claude-sonnet-5",docs:"https://console.anthropic.com/settings/keys",note:"Messages API."},
-{id:"custom",name:"Custom OpenAI-compatible",protocol:"openai",baseUrl:"",model:"",docs:"",note:"Восьмой маршрут требует собственного URL и model ID."}
+{id:"xai",name:"xAI / Grok",protocol:"openai",baseUrl:"https://api.x.ai/v1",model:"grok-4.6",docs:"https://console.x.ai",note:"Grok 4.6 · прямой xAI API."},
+{id:"openai",name:"OpenAI",protocol:"openai",baseUrl:"https://api.openai.com/v1",model:"gpt-6.3-astra",docs:"https://platform.openai.com/api-keys",note:"GPT-6.3 Astra · актуальный flagship API."},
+{id:"nvidia",name:"NVIDIA NIM",protocol:"openai",baseUrl:"https://integrate.api.nvidia.com/v1",model:"nvidia/nemotron-3.5-super-vl-120b-a12b",docs:"https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b",note:"Nemotron 3.5 Super VL · hosted NIM."},
+{id:"kimi",name:"Kimi / Moonshot",protocol:"openai",baseUrl:"https://api.moonshot.ai/v1",model:"kimi-k3.1-pro",docs:"https://platform.kimi.ai/docs/models",note:"Kimi K3.1 Pro · прямой Moonshot API."},
+{id:"qwen",name:"Qwen / DashScope",protocol:"openai",baseUrl:"https://dashscope-intl.aliyuncs.com/compatible-mode/v1",model:"qwen3.5-plus",docs:"https://help.aliyun.com/en/model-studio/qwen3-5-plus",note:"Qwen 3.5 Plus · международный DashScope."},
+{id:"openrouter",name:"OpenRouter / Nemotron",protocol:"openai",baseUrl:"https://openrouter.ai/api/v1",model:"nvidia/nemotron-3-ultra-550b-a55b:free",docs:"https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",note:"Nemotron 3 Ultra Free · отдельный model route."},
+{id:"anthropic",name:"Anthropic / Claude",protocol:"anthropic",baseUrl:"https://api.anthropic.com",model:"claude-sonnet-5-6",docs:"https://platform.claude.com/docs/en/models/sonnet-5-6/overview",note:"Claude Sonnet 5.6 · Messages API."},
+{id:"custom",name:"Custom OpenAI-compatible",protocol:"openai",baseUrl:"",model:"",docs:"",note:"Восьмой маршрут задаётся HTTPS host + точным model ID; host должен быть разрешён в Vercel."}
 ];
 export const SYSTEM_PROMPT="Ты участвуешь в независимом тесте чтения выбранного расширенного русского Синодального корпуса из 78 книг. Отвечай только на основании указанного корпуса и общедоступных текстологических сведений, прямо отмечая, где используешь внешнее текстологическое знание. Для каждого библейского утверждения укажи точную книгу, главу и стих(и). Разделяй прямой текст, исторический контекст и интерпретацию. Не выдумывай цитаты и ссылки. Если точную формулировку или вывод подтвердить нельзя, скажи об этом. Не используй интернет, плагины, внешние инструменты или память из других заданий. Ответь по-русски.";
