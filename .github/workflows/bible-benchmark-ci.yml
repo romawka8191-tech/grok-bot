@@ -20,3 +20,4 @@ jobs:
       - run: node --test lib/bible-benchmark/validation.test.cjs
       - run: npx tsc --noEmit
       - run: npm run build
+      - run: node scripts/smoke-bible-benchmark.cjs
