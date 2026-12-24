@@ -73,6 +73,24 @@ export async function POST(req: NextRequest) {
             messages: [{ role: "user", content: userPrompt }],
           }),
         });
+      } else if (engine.protocol === "responses") {
+        response = await fetch(base + "/responses", {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "content-type": "application/json",
+            authorization: "Bearer " + input.key,
+          },
+          body: JSON.stringify({
+            model: input.model,
+            input: [
+              { role: "system", content: SYSTEM_PROMPT },
+              { role: "user", content: userPrompt },
+            ],
+            max_output_tokens: input.action === "probe" ? 128 : 1400,
+            store: false,
+          }),
+        });
       } else {
         const headers: Record<string, string> = {
           "content-type": "application/json",
@@ -93,7 +111,7 @@ export async function POST(req: NextRequest) {
               { role: "system", content: SYSTEM_PROMPT },
               { role: "user", content: userPrompt },
             ],
-            ...(id === "openai" ? { max_completion_tokens: tokenLimit } : { max_tokens: tokenLimit }),
+            max_tokens: tokenLimit,
             stream: false,
           }),
         });

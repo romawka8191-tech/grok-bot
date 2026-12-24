@@ -26,7 +26,7 @@ npm run dev
 
 ## Модельные маршруты
 
-xAI, OpenAI, NVIDIA NIM, Kimi/Moonshot, Qwen/DashScope, OpenRouter, Anthropic и Custom OpenAI-compatible. Все Model ID редактируемые. Исходные значения — конфигурационные значения репозитория; они **не считаются подтверждёнными**, пока конкретный probe и completion не вернули непустой ответ.
+xAI (Grok 4.7 / Responses API), OpenAI (GPT-6.3 Astra / Responses API), NVIDIA NIM, Kimi/Moonshot, Qwen/DashScope (Qwen 3.8 Max), OpenRouter, Anthropic и Custom OpenAI-compatible. Все Model ID редактируемые. Начальные модели сверены с официальными каталогами на 24 декабря 2026 года, но совместимость конкретного аккаунта, тарифа и endpoint не считается подтверждённой, пока конкретный probe и completion не вернули непустой ответ.
 
 Восьмой маршрут Custom намеренно не выдумывает endpoint: задайте собственные HTTPS Base URL и точный model ID. Запросы к localhost и private IP блокируются.
 
