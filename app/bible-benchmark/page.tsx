@@ -43,7 +43,7 @@ export default function BibleBenchmark(){
     catch(x){setStatuses(o=>({...o,[e.id]:"NOT RUN · "+(x instanceof Error?x.message:"ошибка")}));}
     await wait(3200);
    }
-   if(stop.current){if(!ready.length){setRunStarted(false);localStorage.removeItem(KKEY);localStorage.removeItem(BKEY);setBlindMap({});}return;}
+   if(stop.current){setRunStarted(false);localStorage.removeItem(KKEY);localStorage.removeItem(BKEY);setBlindMap({});return;}
    if(!ready.length){setStatus("Ни один маршрут не прошёл probe. Основные задания не отправлялись. Проверьте ключи и model ID, затем запустите заново.");setRunStarted(false);localStorage.removeItem(KKEY);localStorage.removeItem(BKEY);setBlindMap({});return;}
    const total=ready.length*TASKS.length*3;let done=0;setStatus("Шаг 2/2: "+total+" отдельных запросов.");
    for(const e of ready){for(const t of TASKS){for(let repeat=1;repeat<=3;repeat++){
