@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   const started = Date.now();
   try {
     const declaredLength = Number(req.headers.get("content-length") || 0);
-    if (declaredLength > 20000) {
+    if (declaredLength > 65536) {
       return NextResponse.json({ ok: false, error: "Слишком большой запрос." }, { status: 413 });
     }
     const body = await req.json();
